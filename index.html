@@ -26,7 +26,7 @@
       font-family: 'Noto Sans JP', "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       background-color: #e9ecef;
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.4;
       padding: 20px;
     }
 
@@ -75,135 +75,145 @@
       background-color: #7d1f20;
     }
 
-    /* A4-Blatt */
+    /* A4-Blatt (fest auf A4-Größe mit Flexbox) */
     .page-a4 {
       width: 210mm;
-      min-height: 297mm;
+      height: 297mm;
       margin: 0 auto 25px auto;
       background: #ffffff;
-      padding: 13mm 15mm;
+      padding: 9mm 12mm;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .page-a4:last-child {
       page-break-after: auto;
+      break-after: auto;
     }
 
     /* Kopfbereich */
     .header-box {
       border-bottom: 3px solid var(--primary-color);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
     }
 
     .top-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
+      gap: 12px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: #555;
     }
 
     .category-badge {
       background-color: var(--primary-color);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 3px;
       white-space: nowrap;
     }
 
     .catchcopy-text {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary-color);
       flex: 1;
     }
 
     .main-title {
-      font-size: 23px;
+      font-size: 20px;
       font-weight: 700;
       color: #111;
-      line-height: 1.3;
-      margin-bottom: 4px;
+      line-height: 1.25;
+      margin-bottom: 2px;
     }
 
     .sub-title {
-      font-size: 14px;
+      font-size: 12.5px;
       color: #444;
       font-weight: 500;
     }
 
     /* Abschnitte */
     .section-block {
-      margin-bottom: 14px;
+      margin-bottom: 9px;
     }
 
     .section-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--primary-color);
       border-left: 4px solid var(--primary-color);
-      padding-left: 8px;
-      margin-bottom: 8px;
+      padding-left: 7px;
+      margin-bottom: 5px;
     }
 
     /* Beschreibungsbox */
     .desc-box {
       border: 1px solid var(--border-color);
       border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 13.5px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      line-height: 1.45;
       white-space: pre-line;
-      min-height: 68px;
     }
 
     /* 3 Highlights */
     .highlights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .highlight-card {
       background: var(--bg-light);
       border: 1px solid var(--border-color);
-      border-radius: 5px;
-      padding: 8px 10px;
+      border-radius: 4px;
+      padding: 6px 8px;
     }
 
     .highlight-card span {
       display: block;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--primary-color);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .highlight-card p {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     /* Zeitplan */
     .schedule-header {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 5px;
+      font-size: 11.5px;
     }
 
     .part-badge {
       background-color: var(--accent-pink);
       color: #fff;
       font-weight: 700;
-      font-size: 13px;
-      padding: 3px 12px;
+      font-size: 11.5px;
+      padding: 2px 10px;
       border-radius: 2px;
       white-space: nowrap;
     }
@@ -211,14 +221,14 @@
     .timetable {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .timetable th {
       background-color: var(--primary-color);
       color: #fff;
       font-weight: 700;
-      padding: 5px;
+      padding: 4px 2px;
       border: 1px solid var(--primary-color);
       text-align: center;
       width: 12.5%;
@@ -226,10 +236,11 @@
 
     .timetable td {
       border: 1px solid #888;
-      height: 30px;
+      height: 25px;
       text-align: center;
-      padding: 3px;
+      padding: 2px;
       font-weight: 500;
+      line-height: 1.2;
     }
 
     .timetable td.active-slot {
@@ -242,7 +253,7 @@
     .details-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 11.5px;
     }
 
     .details-table th {
@@ -251,29 +262,30 @@
       color: var(--primary-color);
       font-weight: 700;
       text-align: left;
-      padding: 7px 10px;
+      padding: 4.5px 8px;
       border: 1px solid var(--border-color);
     }
 
     .details-table td {
       width: 76%;
-      padding: 7px 10px;
+      padding: 4.5px 8px;
       border: 1px solid var(--border-color);
       white-space: pre-line;
+      line-height: 1.35;
     }
 
     .inline-group {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .checkbox-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 11.5px;
       white-space: nowrap;
     }
 
@@ -281,11 +293,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       border: 1.5px solid var(--primary-color);
       border-radius: 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--primary-color);
     }
@@ -293,20 +305,21 @@
     /* Anmeldung & QR */
     .apply-box {
       border: 2px solid var(--primary-color);
-      border-radius: 6px;
-      padding: 10px 12px;
+      border-radius: 5px;
+      padding: 7px 10px;
       background-color: #fffafa;
       display: grid;
-      grid-template-columns: 1fr 100px;
-      gap: 12px;
+      grid-template-columns: 1fr 82px;
+      gap: 10px;
       align-items: center;
+      margin-bottom: 8px;
     }
 
     .apply-fields {
       display: grid;
-      grid-template-columns: 115px 1fr;
-      gap: 6px 8px;
-      font-size: 12.5px;
+      grid-template-columns: 105px 1fr;
+      gap: 4px 8px;
+      font-size: 11.5px;
       align-items: center;
     }
 
@@ -317,42 +330,50 @@
     .apply-url {
       word-break: break-all;
       color: #0056b3;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .qr-placeholder {
-      width: 100px;
-      height: 100px;
+      width: 80px;
+      height: 80px;
       border: 1px solid #ddd;
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 10px;
+      font-size: 9px;
       color: #888;
       overflow: hidden;
     }
 
     .qr-placeholder img {
-      width: 96px;
-      height: 96px;
+      width: 76px;
+      height: 76px;
       display: block;
     }
 
     /* Footer */
     .organizer-footer {
-      margin-top: 12px;
-      padding-top: 8px;
+      margin-top: auto;
+      padding-top: 7px;
       border-top: 1px solid #ccc;
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      gap: 20px;
+      align-items: center;
+      font-size: 11px;
+      gap: 12px;
     }
 
-    .organizer-footer div {
+    .organizer-footer > div {
       flex: 1;
+    }
+
+    .organizer-footer .footer-qr-block {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .organizer-footer strong {
@@ -360,11 +381,10 @@
     }
 
     .organizer-footer img {
-      width: 90px;
-      height: 90px;
+      width: 64px;
+      height: 64px;
       object-fit: contain;
-      vertical-align: middle;
-      margin-left: 10px;
+      border: 1px solid #eee;
     }
 
     /* Druck-Einstellungen (A4) */
@@ -388,7 +408,7 @@
         margin: 0;
         width: 210mm;
         height: 297mm;
-        padding: 12mm 15mm;
+        padding: 9mm 12mm;
       }
 
       .timetable th,
@@ -437,7 +457,6 @@
         part: "第一回",
         period: "2027年2月6日(土) ",
         scheduleNote: "※ご希望の日程を選択できます",
-        // Zeitplan-Zeilen: [Zeit, So, Mo, Di, Mi, Do, Fr, Sa]
         timetable: [
           ["小学1・2年生 (10:00〜11:00) ", "", "", "", "", "", "", "○"],
           ["小学3〜5年生 (11:15〜11:45) ", "", "", "", "", "", "", "○"]
@@ -455,53 +474,43 @@
         deadline: "2027年2月22日(月) 18:00まで",
         applyMethod: "下記URLまたはQRコードの専用フォームよりお申し込みください",
         applyUrl: "https://forms.gle/Cf3z91oiX5mKkoXU9",
-        organizer: "<br>アドバンスクール 福岡天神校",
+        organizer: "アドバンスクール 福岡天神校",
         contact: "TEL: 092-791-7988<br>Mail: info@advan-school.jp"
       },
-
-      // --- Zweites Beispiel (einfach kopieren und anpassen) ---
       {
-    category: "春休み向け体験イベント",
-    catchcopy: "遊びが学びに変わる！英語×マイクラ×プログラミングに挑戦しよう！",
-    title: "春の国際プログラミング体験！3/6（土）・7（日）",
-    subtitle: "〜スクラッチ、マイクラ × キッズプログラミング × 英語 × プログラミング能力検定〜",
-    description: "マインクラフトの世界で、英語とプログラミングの楽しさを体験してみよう！かんたんな英語でのコミュニケーション、マウス操作、コマンド入力、ミニゲームなど、遊びながら自然にプログラミングの基礎に触れられる入門イベントです。さらに、プログラミング能力検定についてもわかりやすくご紹介します。初めてのお子さまも大歓迎！",
+        category: "春休み向け体験イベント",
+        catchcopy: "遊びが学びに変わる！英語×マイクラ×プログラミングに挑戦しよう！",
+        title: "春の国際プログラミング体験！3/6（土）・7（日）",
+        subtitle: "〜スクラッチ、マイクラ × キッズプログラミング × 英語 × プログラミング能力検定〜",
+        description: "マインクラフトの世界で、英語とプログラミングの楽しさを体験してみよう！かんたんな英語でのコミュニケーション、マウス操作、コマンド入力、ミニゲームなど、遊びながら自然にプログラミングの基礎に触れられる入門イベントです。さらに、プログラミング能力検定についてもわかりやすくご紹介します。初めてのお子さまも大歓迎！",
         point1: "かんたんな英語を使いながらプログラミングを体験！",
         point2: "マウス操作やコマンドなどプログラミングの基礎に挑戦！",
         point3: "ミニゲームを通して楽しく学べる初心者向けイベント！",
-
         part: "特別体験イベント",
         period: "2027年3月6日(土)・3月7日(日)",
         scheduleNote: "※各クラス45分間の体験レッスンです。",
-
         timetable: [
           ["13:00〜13:45", "天神校<br>小学1・2年生", "", "", "", "", "", "西校<br>小学1・2年生"],
           ["14:30〜15:15", "天神校<br>小学3〜5年生", "", "", "", "", "", "西校<br>小学3〜5年生"],
           ["16:00〜16:45", "天神校<br>小学1・2年生", "", "", "", "", "", "西校<br>小学1・2年生"],
           ["17:30〜18:15", "天神校<br>小学3〜5年生", "", "", "", "", "", "西校<br>小学3〜5年生"]
         ],
-
         dates: "2027年3月6日(土)・3月7日(日)",
         duration: "1回45分",
         inPerson: true,
         online: false,
         formatNote: "教室での対面体験イベント",
-
         target: "6〜7才（英語能力入門）／8〜12才（英語能力初級）",
         capacity: "定員6人",
         fee: "500円（税込・1人）",
         location: "アドバンスクール福岡西校・福岡天神校",
         itemsNote: "特になし",
-
         deadline: "",
         applyMethod: "Webフォームまたはお電話にて受付",
         applyUrl: "",
-
         organizer: "アドバンスクール",
         contact: "アドバンスクール福岡西校・天神校"
       },
-      // --- Drittes Beispiel (einfach kopieren und anpassen) ---
-      // --- プロ検対策 春期講習 2027 ---
       {
         category: "プログラミング能力検定・春期講習",
         catchcopy: "この春こそ、プロ検合格を目指そう！Advanだからできる、一人ひとりに合わせた合格戦略！",
@@ -511,11 +520,9 @@
         point1: "どのコースに在籍していても検定対策ができる！",
         point2: "一人ひとりの理解度に合わせたレベル別学習！",
         point3: "いつもの教室で、安心して検定にチャレンジ！",
-
         part: "春期集中講習",
         period: "2027年3月25日(木)〜4月5日(月)",
         scheduleNote: "※全4回の集中レッスンです。",
-
         timetable: [
           ["西校<br>10:00〜11:50", "", "3/29,4/5<br>小学1・2年生", "", "", "", "3/26,4/2<br>小学1・2年生", ""],
           ["西校<br>12:00〜13:50", "", "3/29,4/5<br>小学3〜5年生", "", "", "", "3/26,4/2<br>小学3〜5年生", ""],
@@ -535,37 +542,31 @@
         deadline: "2027年3月22日(月)",
         applyMethod: "Webフォームまたはお電話にて受付",
         applyUrl: "",
-        organizer: "<br>アドバンスクール 福岡天神校",
+        organizer: "アドバンスクール 福岡天神校",
         contact: "TEL: 092-791-7988<br>Mail: info@advan-school.jp"
       },
-      // --- プロ検対策 オンラインコース 2027 ---
       {
         category: "プログラミング能力検定・オンライン講座",
         catchcopy: "自宅からプロ検合格を目指そう！オンラインで、一人ひとりに合った合格戦略！",
         title: "模擬プロ検オンラインコース 1月21日(木)〜",
         subtitle: "〜いつでも、どこでも、自分のペースで合格を目指そう！〜",
         description: "プログラミング能力検定（プロ検）の合格を目指すオンライン学習コースです。順次処理・条件分岐・繰り返し・変数など、検定に必要なプログラミングの基礎知識をオンラインで学習します。問題演習や理解度チェックを通して、一人ひとりのレベルや目標に合わせた合格対策を行います。",
-
         point1: "自宅からオンラインでプロ検対策ができる！",
         point2: "一人ひとりの理解度に合わせたレベル別学習！",
         point3: "オンラインで先生のサポートを受けながら合格を目指せる！",
-
         part: "オンライン特別講座",
         period: "全8回(1回50分)＋検定受験1回",
         scheduleNote: "※受講スケジュールは個別相談OK！",
-
         timetable: [
           ["14:00〜14:50", "小学1・2年生", "", "", "", "小学1・2年生", "", "小学1・2年生"],
           ["15:00〜15:50", "小学3〜5年生", "", "", "", "小学3〜5年生", "", "小学3〜5年生"],
           ["17:00〜17:50", "小学1・2年生", "", "", "", "小学1・2年生", "", "小学1・2年生"],
           ["18:00〜18:50", "小学3〜5年生", "", "", "", "小学3〜5年生", "", "小学3〜5年生"]
         ],
-
         dates: "1月21日(木)〜",
         duration: "全8回(1回50分)＋検定受験1回",
         inPerson: false,
         online: true,
-
         formatNote: "Zoom等を利用したオンラインレッスン",
         target: "小学生・中学生（現在のプログラミング学習レベルに応じて対応）",
         capacity: "少人数制・個別対応",
@@ -575,61 +576,46 @@
         deadline: "随時受付",
         applyMethod: "Webフォームまたはお電話にて受付",
         applyUrl: "",
-        organizer: "<br>アドバンスクール 福岡天神校",
+        organizer: "アドバンスクール 福岡天神校",
         contact: "TEL: 092-791-7988<br>Mail: info@advan-school.jp"
-      }
-      ,
-
-      // ==========================================
-      // ③ キッズラ オンラインプログラミング
-      // ==========================================
-
+      },
       {
         category: "英語×プログラミング・オンライン",
         catchcopy: "英語で伝える。自分で考える。プログラムで形にする！",
         title: "英語で学ぶ！キッズプログラミング 1月20日(水)〜",
         subtitle: "〜外国人講師と一緒に、Scratchで楽しく学ぼう！〜",
-
         description: "小学3〜6年生を対象とした、外国人講師によるオンラインプログラミング講座です。Zoomを使った少人数制のレッスンで、Scratchのゲームや作品づくりを通してプログラミングの基礎から応用まで学びます。授業は英語で進めますが、英語が初めてのお子さまにも必要に応じて日本語でサポートします。作品発表や検定への挑戦を通して、自分で考え、英語で伝える力を育てます。",
-
         point1: "外国人講師と英語でプログラミング！",
         point2: "Zoomで自宅から気軽に受講できる！",
         point3: "ScratchからPythonへ、未来につながる学び！",
-
         part: "英語×キッズプログラミング講座",
         period: "随時受付中",
-        scheduleNote: "※月2回・1回90分のオンラインレッスンです。<br>受講スケジュールは個別にご相談いただけます。",
-
+        scheduleNote: "※月2回・1回90分のオンラインレッスンです。受講スケジュールは個別にご相談いただけます。",
         timetable: [
           ["16:00〜", "天神校<br>Zoom", "", "", "西校<br>Zoom", "天神校<br>Zoom", "", "西校<br>Zoom"],
           ["18:00〜", "天神校<br>Zoom", "", "", "", "天神校<br>Zoom", "", "西校<br>Zoom"]
         ],
-
         dates: "1月20日(水)〜",
         duration: "月2回・1回90分",
         inPerson: true,
         online: true,
-
         formatNote: "Zoomによるオンライン少人数制個別指導（同時3名まで）",
         target: "小学3〜6年生（パソコンの基本操作ができる方）",
         capacity: "同時3名まで（固定曜日・固定メンバー）",
         fee: "月謝9,000円（税込）／6か月前納50,000円（税込）",
         location: "天神校・西校・オンライン（Zoom・ご自宅から参加可能）",
         itemsNote: "インターネット接続可能なパソコン・Zoom受講環境",
-        deadline: " 1月18日(月)",
+        deadline: "1月18日(月)",
         applyMethod: "無料体験レッスン・Webフォームまたはお電話にて受付",
         applyUrl: "",
-        organizer: "<br>アドバンスクール 福岡天神校",
+        organizer: "アドバンスクール 福岡天神校",
         contact: "TEL: 092-791-7988<br>Mail: info@advan-school.jp"
       }
-
     ];
 
     // =========================================================================
-    // LOGIK ZUM RENDERN (hier musst du nichts ändern)
+    // LOGIK ZUM RENDERN
     // =========================================================================
-
-    // Dropdown-Optionen füllen
     const selectEl = document.getElementById("courseSelect");
     for (let i = 0; i < courses.length; i++) {
       const option = document.createElement("option");
@@ -644,14 +630,12 @@
       container.innerHTML = "";
 
       for (let i = 0; i < courses.length; i++) {
-        // Filter prüfen
         if (selectedValue !== "all" && String(i) !== selectedValue) {
           continue;
         }
 
         const c = courses[i];
 
-        // Zeitplan-Zeilen zusammenbauen
         let timetableRowsHtml = "";
         for (let r = 0; r < c.timetable.length; r++) {
           const row = c.timetable[r];
@@ -664,17 +648,14 @@
           timetableRowsHtml += "</tr>";
         }
 
-        // QR-Code Bild oder Platzhalter
         let qrHtml = "QRコード";
         if (c.applyUrl && c.applyUrl.trim() !== "") {
           const encodedUrl = encodeURIComponent(c.applyUrl.trim());
           qrHtml = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodedUrl}" alt="QRコード">`;
         }
 
-        // A4-Seite erstellen
         const pageHtml = `
           <div class="page-a4">
-            <!-- Kopfbereich -->
             <div class="header-box">
               <div class="top-meta">【会社用の提案書】</div>
               <div class="top-meta">
@@ -685,7 +666,6 @@
               <div class="sub-title">${c.subtitle}</div>
             </div>
 
-            <!-- Kursbeschreibung & Highlights -->
             <div class="section-block">
               <div class="section-title">■ コース・イベント概要</div>
               <div class="desc-box">${c.description}</div>
@@ -706,7 +686,6 @@
               </div>
             </div>
 
-            <!-- Zeitplan -->
             <div class="section-block">
               <div class="section-title">■ 開講スケジュール・時間割</div>
               <div class="schedule-header">
@@ -734,7 +713,6 @@
               </table>
             </div>
 
-            <!-- Details -->
             <div class="section-block">
               <div class="section-title">■ 募集要項・詳細</div>
               <table class="details-table">
@@ -779,7 +757,6 @@
               </table>
             </div>
 
-            <!-- Anmeldung -->
             <div class="apply-box">
               <div class="apply-fields">
                 <strong>【申込締め切り】</strong>
@@ -794,22 +771,20 @@
               <div class="qr-placeholder">${qrHtml}</div>
             </div>
 
-            <!-- Veranstalter & Kontakt -->
-<div class="organizer-footer">
-  <div><strong>🛎️ お問い合わせ：</strong>${c.organizer}<br>${c.contact}</div>
-  <div>
-    <strong>🏫 授業風景・教室の様子：</strong>
-    <img src="images/classroom-qr.png" alt="教室の様子 QRコード">
-  </div>
-
-  <div>
-    <strong>🎉 生徒さんの作品：</strong>
-    <img src="images/student-works-qr.png" alt="生徒作品 QRコード">
-  </div>
-</div>
-
-
-            
+            <div class="organizer-footer">
+              <div>
+                <strong>🛎️ お問い合わせ：</strong><br>
+                ${c.organizer}<br>${c.contact}
+              </div>
+              <div class="footer-qr-block">
+                <div style="text-align:right;"><strong>🏫 授業風景・教室の様子</strong></div>
+                <img src="images/classroom-qr.png" alt="教室の様子 QRコード">
+              </div>
+              <div class="footer-qr-block">
+                <div style="text-align:right;"><strong>🎉 生徒さんの作品</strong></div>
+                <img src="images/student-works-qr.png" alt="生徒作品 QRコード">
+              </div>
+            </div>
           </div>
         `;
 
@@ -817,7 +792,6 @@
       }
     }
 
-    // Beim Laden der Seite sofort anzeigen
     renderCourses();
   </script>
 
